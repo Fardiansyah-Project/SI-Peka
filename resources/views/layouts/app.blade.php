@@ -44,7 +44,17 @@
             <div class="flex items-center gap-3">
                 @auth
                     <a href="{{ route('admin.ktm.index') }}"
-                        class="rounded-lg border border-white/20 px-4 py-2 text-sm font-semibold hover:bg-white/10">Dashboard</a>
+                        @class([
+                            'rounded-lg border px-4 py-2 text-sm font-semibold transition',
+                            'border-white bg-white/15 text-white' => request()->routeIs('admin.ktm.*'),
+                            'border-white/20 text-blue-100 hover:bg-white/10 hover:text-white' => !request()->routeIs('admin.ktm.*'),
+                        ])>Dashboard</a>
+                    <a href="{{ route('admin.users.index') }}"
+                        @class([
+                            'rounded-lg border px-4 py-2 text-sm font-semibold transition',
+                            'border-white bg-white/15 text-white' => request()->routeIs('admin.users.*'),
+                            'border-white/20 text-blue-100 hover:bg-white/10 hover:text-white' => !request()->routeIs('admin.users.*'),
+                        ])>Kelola User</a>
                     <form method="POST" action="{{ route('logout') }}">@csrf<button
                             class="rounded-lg px-3 py-2 text-sm font-semibold text-blue-100 hover:bg-white/10">Keluar</button>
                     </form>

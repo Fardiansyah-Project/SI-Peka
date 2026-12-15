@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\KtmController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [KtmController::class, 'create'])->name('ktm.create');
@@ -21,4 +22,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/ktm/{ktm}/kartu/{side}.png', [KtmController::class, 'downloadCard'])->name('ktm.download');
     Route::patch('/ktm/{ktm}', [KtmController::class, 'update'])->name('ktm.update');
     Route::delete('/ktm/{ktm}', [KtmController::class, 'destroy'])->name('ktm.destroy');
+
+    Route::resource('users', UserController::class)->except(['show']);
 });
