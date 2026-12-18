@@ -26,9 +26,14 @@ class UserController extends Controller
             });
         }
 
+        $total = User::count();
+        $loggedInCount = User::whereNotNull('last_login_at')->count();
+
         return view('admin.users.index', [
             'users' => $query->latest()->paginate(12)->withQueryString(),
-            'total' => User::count(),
+            'total' => $total,
+            'loggedInCount' => $loggedInCount,
+            'neverLoggedInCount' => $total - $loggedInCount,
         ]);
     }
 

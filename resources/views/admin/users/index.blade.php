@@ -31,6 +31,14 @@
                 <p class="text-sm text-slate-500">Total user</p>
                 <p class="mt-2 text-3xl font-black text-blue-700">{{ $total }}</p>
             </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <p class="text-sm text-slate-500">Pernah login</p>
+                <p class="mt-2 text-3xl font-black text-emerald-700">{{ $loggedInCount }}</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <p class="text-sm text-slate-500">Belum pernah login</p>
+                <p class="mt-2 text-3xl font-black text-slate-600">{{ $neverLoggedInCount }}</p>
+            </div>
         </div>
 
         <form method="GET" action="{{ route('admin.users.index') }}"
@@ -53,6 +61,7 @@
                         <tr>
                             <th class="px-5 py-4">Nama</th>
                             <th class="px-5 py-4">Email</th>
+                            <th class="px-5 py-4">Terakhir Login</th>
                             <th class="px-5 py-4">Dibuat</th>
                             <th class="px-5 py-4">Tindakan</th>
                         </tr>
@@ -73,6 +82,21 @@
                                     </div>
                                 </td>
                                 <td class="px-5 py-4 text-slate-600">{{ $user->email }}</td>
+                                <td class="px-5 py-4 text-slate-600">
+                                    @if ($user->last_login_at)
+                                        <span class="block font-medium text-slate-700">
+                                            {{ $user->last_login_at->format('d M Y, H:i') }}
+                                        </span>
+                                        <span class="block text-xs text-slate-400">
+                                            {{ $user->last_login_at->locale('id')->diffForHumans() }}
+                                        </span>
+                                    @else
+                                        <span
+                                            class="inline-flex rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-500">
+                                            Belum pernah login
+                                        </span>
+                                    @endif
+                                </td>
                                 <td class="px-5 py-4 text-slate-500">{{ $user->created_at?->format('d M Y') ?? '-' }}</td>
                                 <td class="px-5 py-4">
                                     <div class="flex flex-wrap items-center gap-2">
@@ -102,7 +126,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-5 py-12 text-center text-slate-500">
+                                <td colspan="5" class="px-5 py-12 text-center text-slate-500">
                                     Belum ada user yang cocok.
                                 </td>
                             </tr>

@@ -28,10 +28,12 @@ class UserControllerTest extends TestCase
         $authUser = User::factory()->create([
             'name' => 'Admin Utama',
             'email' => 'admin@example.com',
+            'last_login_at' => '2026-12-18 09:30:00',
         ]);
         $otherUser = User::factory()->create([
             'name' => 'Staf Akademik',
             'email' => 'staf@example.com',
+            'last_login_at' => null,
         ]);
 
         $response = $this->actingAs($authUser)->get(route('admin.users.index'));
@@ -39,7 +41,9 @@ class UserControllerTest extends TestCase
         $response->assertOk()
             ->assertSeeText('Admin Utama')
             ->assertSeeText('Akun Anda')
+            ->assertSeeText('18 Dec 2026, 09:30')
             ->assertSeeText('Staf Akademik')
+            ->assertSeeText('Belum pernah login')
             ->assertSee(route('admin.users.destroy', $otherUser), false)
             ->assertDontSee('action="'.route('admin.users.destroy', $authUser).'"', false);
 
